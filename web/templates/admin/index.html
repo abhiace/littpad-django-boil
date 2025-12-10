@@ -1,0 +1,31 @@
+{% extends 'admin/base.html' %}
+{% load i18n unfold%}
+
+{% block breadcrumbs %}{% endblock %}
+
+{% block title %}{% trans 'Dashboard' %} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{% block branding %}
+    {% include "unfold/helpers/site_branding.html" %}
+{% endblock %}
+
+{% block content %}
+    <div class="space-y-6">
+        <div class="bg-white shadow-sm dark:bg-gray-900 dark:shadow-none rounded-xl p-6">
+            <h1 class="text-2xl font-semibold mb-4 text-gray-900 dark:text-gray-100">{% trans 'Landing page' %}</h1>
+            {% if dashboard and dashboard.embed_url %}
+                <div class="w-full bg-gray-100 dark:bg-gray-800 rounded-lg overflow-hidden" style="min-height: 85vh;">
+                    <iframe
+                        src="{{ dashboard.embed_url }}"
+                        title="Power BI Dashboard"
+                        class="w-full h-full border-0"
+                        style="height:85vh"
+                        allowfullscreen
+                    ></iframe>
+                </div>
+            {% else %}
+                <p class="text-gray-600 dark:text-gray-300">{% trans 'No dashboard configured yet.' %}</p>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

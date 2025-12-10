@@ -1,0 +1,26 @@
+{% load static %}
+<div id="{{ widget.attrs.id }}__azure-upload" class="azure-direct-upload" data-upload-endpoint="{{ widget.upload_endpoint }}" data-upload-prefix="{{ widget.upload_prefix }}" data-field-name="{{ widget.name }}" data-current-url="{{ widget.current_url }}">
+    <input type="hidden" name="{{ widget.name }}" value="{{ widget.value }}" data-role="value-input">
+    <div class="azure-direct-upload__current">
+        {% if widget.current_url %}
+            <a href="{{ widget.current_url }}" target="_blank" rel="noopener" data-role="current-link">Current file</a>
+        {% elif widget.value %}
+            <span data-role="current-path">{{ widget.value }}</span>
+        {% else %}
+            <em data-role="current-empty">No file selected.</em>
+        {% endif %}
+    </div>
+    <div class="azure-direct-upload__controls">
+        <input type="file" id="{{ widget.attrs.id }}" data-role="file-input" {% include "django/forms/widgets/attrs.html" %}>
+        <button type="button" class="button" data-role="clear">Clear</button>
+    </div>
+    <div class="azure-direct-upload__progress" data-role="progress-wrapper" hidden>
+        <progress max="100" value="0" data-role="progress-bar"></progress>
+        <span data-role="progress-label"></span>
+    </div>
+    <div class="azure-direct-upload__status" data-role="status"></div>
+</div>
+<script type="module">
+    import { initAzureDirectUpload } from "{% static 'portal/js/azure-direct-upload.js' %}";
+    initAzureDirectUpload("#{{ widget.attrs.id }}__azure-upload");
+</script>
